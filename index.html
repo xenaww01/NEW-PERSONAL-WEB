@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Infinite Journey | Visionary Portfolio</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00f2ff;       
+            --love: #ff0055;          
+            --game: #7000ff;
+            --bg: #050505;
+            --card-bg: rgba(20, 20, 20, 0.7);
+            --text: #ffffff;
+            --text-mute: #a0a0a0;
+            --ig-color: #E1306C;
+            --tt-color: #00f2ea;
+            --yt-color: #FF0000;
+        }
+
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(var(--bg), var(--primary), var(--bg)); 
+            border-radius: 10px; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        a { text-decoration: none; color: inherit; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 85, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 80px 20px; }
+
+        header { text-align: center; margin-bottom: 80px; }
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(to right, #fff, var(--primary), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .section-title {
+            grid-column: span 3;
+            text-align: left;
+            margin: 80px 0 40px 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--primary);
+        }
+        .section-title::after { content: ""; height: 1px; flex-grow: 1; background: linear-gradient(to right, var(--primary), transparent); }
+
+        /* BENTO GRID */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            grid-auto-rows: minmax(220px, auto);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(20px);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 242, 255, 0.1);
+        }
+
+        .col-span-1 { grid-column: span 1; }
+        .col-span-2 { grid-column: span 2; }
+        .col-span-3 { grid-column: span 3; }
+        .row-span-2 { grid-row: span 2; }
+
+        .img-box {
+            width: 100%; height: 200px; border-radius: 16px; overflow: hidden; margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .card:hover .img-box img { transform: scale(1.1); }
+
+        /* GAME GRID */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(112, 0, 255, 0.2);
+            transition: 0.4s;
+        }
+        .game-card:hover { 
+            border-color: var(--game); 
+            transform: translateY(-10px); 
+            box-shadow: 0 10px 30px rgba(112, 0, 255, 0.3); 
+        }
+        .game-img { width: 100%; aspect-ratio: 1; border-radius: 15px; object-fit: cover; margin-bottom: 12px; }
+
+        /* CLOSING BOX */
+        .closing-box {
+            margin-top: 100px;
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, transparent, rgba(20,20,20,0.8), transparent);
+            text-align: center;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .closing-text {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            color: var(--text-mute);
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* GALLERY SECTION */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .gallery-item {
+            height: 500px;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: crosshair;
+        }
+        .gallery-item img {
+            width: 100%; height: 120%; 
+            object-fit: cover;
+            transition: transform 0.2s ease-out;
+        }
+        .gallery-label {
+            position: absolute; bottom: 30px; left: 30px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 20px; border-radius: 12px;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--primary);
+        }
+
+        /* SOCIAL CARDS */
+        .social-card { text-align: center; height: auto; padding-bottom: 40px; }
+        .social-btn {
+            padding: 12px 25px; border-radius: 50px; font-weight: bold; margin-top: 20px;
+            background: rgba(255,255,255,0.05); transition: 0.3s;
+        }
+        .sc-ig:hover { border-color: var(--ig-color); }
+        .sc-tt:hover { border-color: var(--tt-color); }
+        .sc-yt:hover { border-color: var(--yt-color); }
+
+        /* Overlay */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: none; z-index: 9999;
+            justify-content: center; align-items: center; opacity: 0; transition: 0.4s;
+        }
+        .overlay img { max-width: 85%; max-height: 85%; border-radius: 20px; border: 2px solid var(--primary); }
+
+        /* === RESPONSIVE BREAKPOINT (FIX HP GEPENG) === */
+        @media (max-width: 768px) {
+            .container { padding: 40px 15px; }
+            header { margin-bottom: 50px; }
+            
+            .bento-grid { 
+                grid-template-columns: 1fr; /* Jadi 1 kolom di HP */
+                gap: 20px;
+            }
+            
+            .col-span-1, .col-span-2, .col-span-3 { grid-column: span 1; }
+            .row-span-2 { grid-row: span 1; }
+
+            .gallery-container { grid-template-columns: 1fr; }
+            .gallery-item { height: 350px; }
+
+            .game-grid { grid-template-columns: repeat(2, 1fr); } /* Game jadi 2 kolom di HP biar pas */
+            
+            .section-title { margin: 50px 0 25px 0; font-size: 1.2rem; }
+            
+            .card { padding: 20px; }
+            
+            /* Fix profil info di HP */
+            .profile-flex { flex-direction: column; text-align: center; }
+            .profile-img-box { margin: 0 auto 15px auto !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+        <header data-aos="zoom-out-up">
+            <h1>Beyond Horizons.</h1>
+            <p class="subtitle">Personal Odyssey & Digital Presence</p>
+        </header>
+
+        <div class="bento-grid">
+            <div class="card col-span-2" data-aos="fade-right" onclick="zoomImage(this)">
+                <h3><i class="fas fa-fingerprint" style="color: var(--primary)"></i> Profile Identity</h3>
+                <div class="profile-flex" style="display: flex; gap: 25px; align-items: center; margin-top: 15px;">
+                    <div class="img-box profile-img-box" style="width: 130px; height: 130px; border-radius: 50%; flex-shrink: 0; border: 2px solid var(--primary);">
+                        <img src="nayaka.jpg" alt="Me">
+                    </div>
+                    <p>perkenalkan nama saya muhammad nayaka alfino saya disini akan memperkenalkan diri saya dengan website buatan saya di umur 14 tahun ini.</p>
+                </div>
+            </div>
+
+            <div class="card col-span-1 row-span-2" data-aos="fade-left" onclick="zoomImage(this)">
+                <div class="img-box" style="height: 300px;">
+                    <img src="its.jpg" alt="Education">
+                </div>
+                <h3>kuliah impian</h3>
+                <p>saya ingin berkuliah di Institut Teknologi Sepuluh November, surabaya.</p>
+            </div>
+
+            <div class="card col-span-1" data-aos="fade-up" onclick="zoomImage(this)">
+                <h3>Cita-Cita</h3>
+                <p>saya ingin menjadi cybersecurity pertama dikeluarga saya.</p>
+            </div>
+
+            <div class="card col-span-1" data-aos="fade-up" data-aos-delay="100" onclick="zoomImage(this)">
+                <div class="img-box" style="height: 100%; min-height: 200px; margin: 0;">
+                    <img src="cyber.jpg" alt="Vision">
+                </div>
+            </div>
+
+            <div class="section-title" data-aos="fade-right">The Inspiration</div>
+            <div class="card col-span-3" style="background: linear-gradient(to right, rgba(255,0,85,0.1), transparent);" data-aos="zoom-in" onclick="zoomImage(this)">
+                <div style="display: flex; gap: 30px; align-items: center; flex-wrap: wrap; justify-content: center;">
+                    <div class="img-box" style="width: 200px; height: 200px; margin: 0; border: 2px solid var(--love); border-radius: 50%;">
+                        <img src="yu jong.jpg" alt="Special Someone">
+                    </div>
+                    <div style="flex: 1; min-width: 280px; text-align: center;">
+                        <h3 style="color: var(--love);"><i class="fas fa-heart"></i> 
+to encourage me</h3>
+                        <p style="font-size: 1.1rem; font-style: italic;">"Terima kasih telah menjadi alasan di balik setiap semangatku. Kamu adalah penyemangat terbaik dalam hidupku untuk sejauh ini."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title" data-aos="fade-right">Digital Orbit</div>
+            <a href="#" target="_blank" class="card col-span-1 social-card sc-ig" data-aos="fade-up">
+                <div class="img-box" style="height: 150px;"><img src="ig.jpg" alt="IG"></div>
+                <i class="fab fa-instagram" style="font-size: 2rem;"></i>
+                <div class="social-btn">Instagram</div>
+            </a>
+            <a href="#" target="_blank" class="card col-span-1 social-card sc-tt" data-aos="fade-up" data-aos-delay="100">
+                <div class="img-box" style="height: 150px;"><img src="tt.jpg" alt="TT"></div>
+                <i class="fab fa-tiktok" style="font-size: 2rem;"></i>
+                <div class="social-btn">TikTok</div>
+            </a>
+            <a href="#" target="_blank" class="card col-span-1 social-card sc-yt" data-aos="fade-up" data-aos-delay="200">
+                <div class="img-box" style="height: 150px;"><img src="yotube.jpg" alt="YT"></div>
+                <i class="fab fa-youtube" style="font-size: 2rem;"></i>
+                <div class="social-btn">YouTube</div>
+            </a>
+        </div>
+
+        <div class="section-title" data-aos="fade-right">Profile-Media Sosial</div>
+        <div class="gallery-container">
+            <div class="gallery-item" data-aos="fade-up" onclick="zoomImage(this)">
+                <img src="akun ig (1).png" alt="Moments 1" class="parallax-img">
+                <div class="gallery-label">Instagram</div>
+            </div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200" onclick="zoomImage(this)">
+                <img src="akun tt (2).png" alt="Moments 2" class="parallax-img">
+                <div class="gallery-label">TikTok</div>
+            </div>
+        </div>
+
+        <div class="section-title" data-aos="fade-right">Favorit Game</div>
+        <div class="game-grid">
+            <div class="game-card" data-aos="flip-up">
+                <img src="valorant.jpg" class="game-img" alt="Game 1">
+                <p style="font-weight: bold; color: var(--primary);">VALORANT</p>
+            </div>
+            <div class="game-card" data-aos="flip-up" data-aos-delay="100">
+                <img src="dyinglight.jpg" class="game-img" alt="Game 2">
+                <p style="font-weight: bold; color: var(--primary);">Dying Light2</p>
+            </div>
+            <div class="game-card" data-aos="flip-up" data-aos-delay="200">
+                <img src="fivem.jpg" class="game-img" alt="Game 3">
+                <p style="font-weight: bold; color: var(--primary);">fivem</p>
+            </div>
+            <div class="game-card" data-aos="flip-up" data-aos-delay="300">
+                <img src="motogp (1).jpg" class="game-img" alt="Game 4">
+                <p style="font-weight: bold; color: var(--primary);">MotoGp</p>
+            </div>
+        </div>
+
+        <section class="closing-box" data-aos="fade-up">
+            <h2 style="margin-bottom: 40px; color: var(--primary); font-size: 2rem; letter-spacing: 5px;">future goals</h2>
+            <div class="closing-text">
+                <p data-aos="fade-up">
+                    saya berharap ditahun selanjutnya saya bisa menjadi yang lebih baik dan bisa meningkatkan skill ini yang saya sudah proses dari umur 12 tahun
+                <br>
+                <p data-aos="fade-up" data-aos-delay="200">
+                    Tujuan saya bukan sekadar mengejar gelar, melainkan tentang bagaimana saya bisa memberikan dampak nyata bagi orang-orang di sekitar saya. Saya ingin membuktikan bahwa dengan kerja keras dan doa, mimpi yang dulunya hanya sekilas bayangan bisa menjadi kenyataan yang kita jalani setiap hari.
+                </p>
+                <br>
+                <p data-aos="fade-up" data-aos-delay="400">
+                    saya harap ketika saya sudah keterima di universitas Institut Teknologi Sepuluh November (ITS) saya bisa membahagiakan kedua orang tua ku.
+                <br>
+                <h3 style="color: var(--primary); margin-top: 50px; font-weight: bold;">- ONE DAY -</h3>
+            </div>
+        </section>
+
+        <footer style="text-align: center; margin-top: 100px; padding-bottom: 40px; opacity: 0.3;">
+            <p>Designed for Excellence &copy; 2024</p>
+        </footer>
+    </div>
+
+    <div class="overlay" id="zoomOverlay" onclick="closeZoom()"><img id="zoomedImg" src=""></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1500, once: false, mirror: true });
+
+        // Efek Parallax Sederhana untuk Gallery
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 768) { // Matikan parallax di HP biar gak berat
+                const imgs = document.querySelectorAll('.parallax-img');
+                const x = (window.innerWidth - e.pageX * 2) / 100;
+                const y = (window.innerHeight - e.pageY * 2) / 100;
+                
+                imgs.forEach(img => {
+                    img.style.transform = `translateX(${x}px) translateY(${y}px) scale(1.1)`;
+                });
+            }
+        });
+
+        const overlay = document.getElementById('zoomOverlay');
+        const zoomedImg = document.getElementById('zoomedImg');
+
+        function zoomImage(element) {
+            const img = element.querySelector('img');
+            if (img) {
+                zoomedImg.src = img.src;
+                overlay.style.display = 'flex';
+                setTimeout(() => { overlay.style.opacity = '1'; }, 10);
+            }
+        }
+
+        function closeZoom() {
+            overlay.style.opacity = '0';
+            setTimeout(() => { overlay.style.display = 'none'; }, 400);
+        }
+    </script>
+</body>
+</html>
